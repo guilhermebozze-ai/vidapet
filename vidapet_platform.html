@@ -1,0 +1,1075 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@400;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --pink:#FF6B8B;--pink-dark:#E83F6F;--pink-light:#FFF0F3;
+    --bg:#F8F9FA;--white:#FFFFFF;--text:#1A1A2E;--text2:#6B7280;--text3:#9CA3AF;
+    --border:#E5E7EB;--green:#10B981;--yellow:#F59E0B;--red:#EF4444;--blue:#3B82F6;
+    --shadow:0 4px 20px rgba(0,0,0,0.06);--radius:20px;--radius-sm:12px;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;min-height:600px}
+  .app{display:flex;height:100vh;min-height:600px;overflow:hidden}
+  
+  /* Sidebar */
+  .sidebar{width:220px;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;padding:0}
+  .logo{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+  .logo-mark{display:flex;align-items:center;gap:10px}
+  .logo-icon{width:36px;height:36px;background:var(--pink);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+  .logo-text{font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--text)}
+  .logo-sub{font-size:11px;color:var(--text2)}
+  .nav-section{padding:12px 12px 4px}
+  .nav-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:0 8px 6px}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;color:var(--text2);transition:all .15s;font-size:13px;font-weight:500;margin-bottom:2px}
+  .nav-item:hover{background:var(--bg);color:var(--text)}
+  .nav-item.active{background:var(--pink-light);color:var(--pink)}
+  .nav-icon{width:16px;height:16px;opacity:.7;flex-shrink:0}
+  .nav-item.active .nav-icon{opacity:1}
+  .profile-area{margin-top:auto;padding:12px;border-top:1px solid var(--border)}
+  .profile-card{display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg);border-radius:12px}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;flex-shrink:0}
+  .profile-name{font-size:12px;font-weight:600;color:var(--text)}
+  .profile-role{font-size:11px;color:var(--text3)}
+  
+  /* Main */
+  .main{flex:1;overflow-y:auto;overflow-x:hidden}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+  .page-title{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:var(--text)}
+  .page-sub{font-size:12px;color:var(--text3);margin-top:1px}
+  .topbar-actions{display:flex;gap:8px}
+  .btn{padding:8px 16px;border-radius:40px;border:none;cursor:pointer;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+  .btn-primary{background:var(--pink);color:#fff}
+  .btn-primary:hover{background:var(--pink-dark)}
+  .btn-outline{background:transparent;border:1.5px solid var(--pink);color:var(--pink)}
+  .btn-outline:hover{background:var(--pink-light)}
+  .btn-sm{padding:6px 12px;font-size:12px}
+  
+  /* Content */
+  .content{padding:20px 24px}
+  .section{display:none}
+  .section.active{display:block}
+  
+  /* KPI Grid */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+  .kpi-card{background:var(--white);border-radius:var(--radius-sm);padding:16px;border:1px solid var(--border)}
+  .kpi-label{font-size:11px;color:var(--text3);margin-bottom:6px;font-weight:500}
+  .kpi-value{font-family:'Sora',sans-serif;font-size:22px;font-weight:700;color:var(--text);line-height:1}
+  .kpi-sub{font-size:11px;margin-top:4px}
+  .kpi-green{color:var(--green)}
+  .kpi-red{color:var(--red)}
+  .kpi-yellow{color:var(--yellow)}
+  
+  /* Charts Grid */
+  .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+  .chart-card{background:var(--white);border-radius:var(--radius);padding:20px;border:1px solid var(--border)}
+  .chart-title{font-weight:600;font-size:13px;color:var(--text);margin-bottom:4px}
+  .chart-sub{font-size:11px;color:var(--text3);margin-bottom:16px}
+  
+  /* Table */
+  .table-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:20px}
+  .table-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+  .table-title{font-weight:600;font-size:13px;color:var(--text)}
+  .table-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .search-input{padding:7px 12px;border:1px solid var(--border);border-radius:20px;font-size:12px;outline:none;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);width:160px}
+  .search-input:focus{border-color:var(--pink)}
+  select.filter{padding:7px 10px;border:1px solid var(--border);border-radius:20px;font-size:12px;outline:none;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);cursor:pointer}
+  select.filter:focus{border-color:var(--pink)}
+  .tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .tbl th{padding:10px 14px;text-align:left;background:var(--bg);color:var(--text3);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap}
+  .tbl th:hover{color:var(--text)}
+  .tbl td{padding:10px 14px;border-bottom:1px solid #F3F4F6;color:var(--text);vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl tr:hover td{background:#FAFAFA}
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500}
+  .badge-green{background:#ECFDF5;color:#065F46}
+  .badge-red{background:#FEF2F2;color:#991B1B}
+  .badge-yellow{background:#FFFBEB;color:#92400E}
+  .badge-blue{background:#EFF6FF;color:#1E40AF}
+  .badge-gray{background:#F3F4F6;color:#374151}
+  .trend-icon{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .trend-green{background:var(--green)}
+  .trend-red{background:var(--red)}
+  .trend-yellow{background:var(--yellow)}
+  
+  /* Alerts */
+  .alerts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+  .alert-card{background:var(--white);border-radius:var(--radius-sm);padding:16px;border-left:4px solid;display:flex;flex-direction:column;gap:8px}
+  .alert-card.danger{border-color:var(--red)}
+  .alert-card.warning{border-color:var(--yellow)}
+  .alert-card.success{border-color:var(--green)}
+  .alert-card.info{border-color:var(--blue)}
+  .alert-header{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px}
+  .alert-count{font-family:'Sora',sans-serif;font-size:24px;font-weight:700}
+  .alert-card.danger .alert-count{color:var(--red)}
+  .alert-card.warning .alert-count{color:var(--yellow)}
+  .alert-card.success .alert-count{color:var(--green)}
+  .alert-card.info .alert-count{color:var(--blue)}
+  .alert-desc{font-size:11px;color:var(--text2)}
+  
+  /* Simulator */
+  .sim-card{background:var(--white);border-radius:var(--radius);padding:24px;border:1px solid var(--border);margin-bottom:20px}
+  .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+  .form-group{display:flex;flex-direction:column;gap:6px}
+  .form-label{font-size:12px;font-weight:500;color:var(--text2)}
+  .form-input,.form-select{padding:10px 14px;border:1px solid var(--border);border-radius:12px;font-size:13px;outline:none;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white)}
+  .form-input:focus,.form-select:focus{border-color:var(--pink)}
+  .sim-result{background:var(--pink-light);border-radius:var(--radius-sm);padding:20px;display:flex;align-items:center;justify-content:space-between}
+  .sim-price{font-family:'Sora',sans-serif;font-size:32px;font-weight:700;color:var(--pink)}
+  .sim-label{font-size:12px;color:var(--text2)}
+  .sim-rec{font-size:13px;color:var(--text)}
+  
+  /* Pagination */
+  .pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--border)}
+  .page-info{font-size:12px;color:var(--text3)}
+  .page-btns{display:flex;gap:4px}
+  .page-btn{padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:var(--white);cursor:pointer;font-size:12px;color:var(--text2)}
+  .page-btn.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .page-btn:hover:not(.active){background:var(--bg)}
+  
+  /* Clinic/Vet sections */
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+  .card{background:var(--white);border-radius:var(--radius);padding:20px;border:1px solid var(--border)}
+  .card-title{font-weight:600;font-size:13px;color:var(--text);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+  
+  /* Calendar */
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-header{font-size:10px;color:var(--text3);padding:4px 0;font-weight:600}
+  .cal-day{padding:8px 4px;border-radius:8px;font-size:12px;cursor:pointer;position:relative}
+  .cal-day:hover{background:var(--bg)}
+  .cal-day.has-event{font-weight:600;color:var(--pink)}
+  .cal-day.has-event::after{content:'';width:4px;height:4px;background:var(--pink);border-radius:50%;position:absolute;bottom:2px;left:50%;transform:translateX(-50%)}
+  .cal-day.today{background:var(--pink);color:#fff;font-weight:600}
+  .cal-day.today::after{background:#fff}
+  
+  /* Chat sim */
+  .chat-window{background:#F8F9FA;border-radius:var(--radius-sm);padding:12px;height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .msg{max-width:80%;padding:8px 12px;border-radius:14px;font-size:12px;line-height:1.5}
+  .msg-vet{background:var(--pink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .msg-user{background:var(--white);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px;border:1px solid var(--border)}
+  .chat-input-row{display:flex;gap:8px}
+  .chat-input{flex:1;padding:9px 14px;border:1px solid var(--border);border-radius:20px;font-size:12px;outline:none;font-family:'DM Sans',sans-serif}
+  .chat-input:focus{border-color:var(--pink)}
+  
+  /* Status dot */
+  .status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
+  .dot-green{background:var(--green)}
+  .dot-red{background:var(--red)}
+  .dot-yellow{background:var(--yellow)}
+  
+  /* Prontuário tabs */
+  .tab-nav{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:-1px}
+  .tab-btn{padding:8px 14px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:500;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;font-family:'DM Sans',sans-serif;transition:all .15s}
+  .tab-btn.active{color:var(--pink);border-bottom-color:var(--pink)}
+  .tab-btn:hover{color:var(--text)}
+  .tab-content{display:none;font-size:12px;color:var(--text2);line-height:1.8}
+  .tab-content.active{display:block}
+  
+  /* Queue item */
+  .queue-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);margin-bottom:8px}
+  .queue-avatar{width:36px;height:36px;border-radius:50%;background:var(--pink-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .queue-info{flex:1}
+  .queue-name{font-weight:600;font-size:13px;color:var(--text)}
+  .queue-sub{font-size:11px;color:var(--text3)}
+  .queue-wait{font-size:11px;color:var(--yellow);font-weight:500}
+  
+  /* Gains table */
+  .gains-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  
+  /* Modal overlay sim */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:100;align-items:center;justify-content:center}
+  .modal-overlay.open{display:flex}
+  .modal{background:var(--white);border-radius:var(--radius);padding:24px;width:440px;max-width:90vw;max-height:80vh;overflow-y:auto}
+  .modal-title{font-family:'Sora',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+  .modal-close{background:none;border:none;cursor:pointer;font-size:18px;color:var(--text3)}
+  
+  /* Price algo */
+  .algo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .algo-card{border-radius:var(--radius-sm);padding:12px;text-align:center;font-size:11px;border:1px solid}
+  .algo-card.low{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+  .algo-card.mid{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+  .algo-card.high{background:#FEF3C7;border-color:#FCD34D;color:#78350F}
+  .algo-card.crit{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+  .algo-score{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px}
+  .algo-label{font-weight:600;margin-bottom:2px}
+
+  /* Responsive */
+  @media(max-width:768px){
+    .sidebar{width:60px}
+    .logo-text,.logo-sub,.nav-item span,.profile-name,.profile-role{display:none}
+    .charts-grid,.row2,.row3,.kpi-grid{grid-template-columns:1fr}
+    .algo-grid{grid-template-columns:1fr 1fr}
+    .sim-grid{grid-template-columns:1fr}
+  }
+</style>
+
+<h2 class="sr-only">Plataforma de Gestão VidaPet — Seguradora, Clínicas e Veterinários</h2>
+
+<div class="app">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">
+        <div class="logo-icon">🐾</div>
+        <div><div class="logo-text">VidaPet</div><div class="logo-sub">Gestão</div></div>
+      </div>
+    </div>
+    
+    <div class="nav-section">
+      <div class="nav-label">Seguradora</div>
+      <div class="nav-item active" onclick="showSection('dashboard')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        <span>Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="showSection('pets')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a3 3 0 100 6 3 3 0 000-6zm-5 8a5 5 0 0110 0v1H3v-1z"/></svg>
+        <span>Carteira de Pets</span>
+      </div>
+      <div class="nav-item" onclick="showSection('precos')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1v14M3 5h10M3 11h10"/></svg>
+        <span>Algoritmo de Preços</span>
+      </div>
+      <div class="nav-item" onclick="showSection('alertas')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5 5 0 015 5v3l1.5 1.5v1h-13v-1L3 9V6a5 5 0 015-5zm0 14a2 2 0 01-2-2h4a2 2 0 01-2 2z"/></svg>
+        <span>Alertas</span>
+      </div>
+    </div>
+    
+    <div class="nav-section">
+      <div class="nav-label">Clínicas</div>
+      <div class="nav-item" onclick="showSection('clinica')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1C4.13 1 1 4.13 1 8s3.13 7 7 7 7-3.13 7-7S11.87 1 8 1zm.5 10h-1V7.5h1V11zm0-4.5h-1V5h1v1.5z"/></svg>
+        <span>Gestão Clínicas</span>
+      </div>
+      <div class="nav-item" onclick="showSection('prontuario')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M13 2H3a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V3a1 1 0 00-1-1zM7 11H5V9h2v2zm0-3H5V6h2v2zm4 3H9V9h2v2zm0-3H9V6h2v2z"/></svg>
+        <span>Prontuários</span>
+      </div>
+    </div>
+    
+    <div class="nav-section">
+      <div class="nav-label">Veterinários</div>
+      <div class="nav-item" onclick="showSection('vet')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M2 14s-1-1 1-3c2-2 4-2 5-2s3 0 5 2c2 2 1 3 1 3"/></svg>
+        <span>Gestão Vets</span>
+      </div>
+      <div class="nav-item" onclick="showSection('telemedicina')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 4H2a1 1 0 00-1 1v7a1 1 0 001 1h12a1 1 0 001-1V5a1 1 0 00-1-1zm-2 4l-4 2.5L4 8V6l4 2.5L12 6v2z"/></svg>
+        <span>Telemedicina</span>
+      </div>
+    </div>
+    
+    <div class="profile-area">
+      <div class="profile-card">
+        <div class="avatar">AD</div>
+        <div><div class="profile-name">Admin VidaPet</div><div class="profile-role">Acesso total</div></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="main">
+  
+    <!-- === SECTION: DASHBOARD === -->
+    <div id="sec-dashboard" class="section active">
+      <div class="topbar">
+        <div><div class="page-title">Dashboard Executivo</div><div class="page-sub">Visão geral da carteira VidaPet · Abril 2026</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Exportar Excel</button>
+          <button class="btn btn-primary btn-sm">Relatório mensal</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Pets segurados</div><div class="kpi-value">1.247</div><div class="kpi-sub kpi-green">+34 este mês</div></div>
+          <div class="kpi-card"><div class="kpi-label">Clínicas parceiras</div><div class="kpi-value">48</div><div class="kpi-sub kpi-green">+2 este mês</div></div>
+          <div class="kpi-card"><div class="kpi-label">Veterinários ativos</div><div class="kpi-value">156</div><div class="kpi-sub kpi-yellow">−3 vs. mês ant.</div></div>
+          <div class="kpi-card"><div class="kpi-label">Score médio de saúde</div><div class="kpi-value">76<span style="font-size:14px;color:var(--text3)">/100</span></div><div class="kpi-sub kpi-green">+2 pts</div></div>
+          <div class="kpi-card"><div class="kpi-label">Sinistralidade 12m</div><div class="kpi-value" style="font-size:17px">R$342k</div><div class="kpi-sub kpi-green">−8% vs anterior</div></div>
+          <div class="kpi-card"><div class="kpi-label">Prêmio arrecadado</div><div class="kpi-value" style="font-size:17px">R$1,2M</div><div class="kpi-sub kpi-green">+12% vs anterior</div></div>
+          <div class="kpi-card"><div class="kpi-label">Loss Ratio</div><div class="kpi-value">28,5<span style="font-size:14px;color:var(--text3)">%</span></div><div class="kpi-sub kpi-green">Saudável</div></div>
+          <div class="kpi-card"><div class="kpi-label">Tendência redução</div><div class="kpi-value" style="color:var(--green)">512</div><div class="kpi-sub kpi-green">pets com score alto</div></div>
+          <div class="kpi-card"><div class="kpi-label">Tendência aumento</div><div class="kpi-value" style="color:var(--red)">342</div><div class="kpi-sub kpi-red">score ou sinistros altos</div></div>
+        </div>
+        
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">Distribuição de Scores de Saúde</div>
+            <div class="chart-sub">Histograma da carteira completa</div>
+            <div style="position:relative;height:200px"><canvas id="chartScores" role="img" aria-label="Histograma de scores de saúde">Maioria dos pets entre 70-90 de score.</canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Sinistralidade por Raça</div>
+            <div class="chart-sub">Top 6 raças — R$ últimos 12m</div>
+            <div style="position:relative;height:200px"><canvas id="chartRaca" role="img" aria-label="Sinistralidade por raça">Bulldog e Pug com maior sinistralidade.</canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Evolução da Carteira</div>
+            <div class="chart-sub">Prêmio vs Sinistros — 2025/2026</div>
+            <div style="position:relative;height:200px"><canvas id="chartEvolucao" role="img" aria-label="Evolução mensal de prêmios e sinistros">Crescimento consistente de prêmios.</canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Sinistralidade por Região</div>
+            <div class="chart-sub">Top cidades — R$ em sinistros</div>
+            <div style="position:relative;height:200px"><canvas id="chartRegiao" role="img" aria-label="Sinistros por cidade">São Paulo lidera em volume absoluto.</canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- === SECTION: PETS === -->
+    <div id="sec-pets" class="section">
+      <div class="topbar">
+        <div><div class="page-title">Carteira de Pets</div><div class="page-sub">1.247 pets segurados</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Exportar</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">Lista de Pets</div>
+            <div class="table-filters">
+              <input class="search-input" type="text" id="searchPets" placeholder="Buscar pet ou tutor..." oninput="filterPets()">
+              <select class="filter" id="filterRaca" onchange="filterPets()">
+                <option value="">Todas as raças</option>
+                <option>Golden Retriever</option><option>Labrador</option><option>Poodle</option><option>Bulldog</option><option>Shih Tzu</option><option>Pug</option><option>SRD</option>
+              </select>
+              <select class="filter" id="filterTendencia" onchange="filterPets()">
+                <option value="">Tendência</option>
+                <option>Reduzir</option><option>Manter</option><option>Aumentar</option>
+              </select>
+              <select class="filter" id="filterColeira" onchange="filterPets()">
+                <option value="">Coleira</option>
+                <option>Conectada</option><option>Desconectada</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="tbl" id="tablePets">
+              <thead><tr>
+                <th onclick="sortTable('pet')">Pet ↕</th>
+                <th onclick="sortTable('tutor')">Tutor ↕</th>
+                <th>Raça</th>
+                <th onclick="sortTable('idade')">Idade ↕</th>
+                <th>Cidade</th>
+                <th onclick="sortTable('score')">Score ↕</th>
+                <th>Sinistros 12m</th>
+                <th>Preço atual</th>
+                <th>Preço sugerido</th>
+                <th onclick="sortTable('variacao')">Variação ↕</th>
+                <th>Tendência</th>
+                <th>Coleira</th>
+              </tr></thead>
+              <tbody id="petsTbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <div class="page-info" id="pageInfo">Mostrando 1–15 de 1.247 pets</div>
+            <div class="page-btns" id="pageBtns"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- === SECTION: PRECOS === -->
+    <div id="sec-precos" class="section">
+      <div class="topbar">
+        <div><div class="page-title">Algoritmo de Preços</div><div class="page-sub">Regras automáticas de ajuste</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" onclick="applyPrices()">Aplicar ajustes de preço</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-title">Regras de precificação</div>
+          <div class="algo-grid">
+            <div class="algo-card low">
+              <div class="algo-score">≥ 85</div>
+              <div class="algo-label">Score alto</div>
+              <div>0 sinistros</div>
+              <div style="font-size:16px;font-weight:700;margin-top:6px">−30%</div>
+              <div>Reduzir preço</div>
+            </div>
+            <div class="algo-card mid">
+              <div class="algo-score">70–84</div>
+              <div class="algo-label">Score médio</div>
+              <div>≤ 1 sinistro</div>
+              <div style="font-size:16px;font-weight:700;margin-top:6px">0%</div>
+              <div>Manter preço</div>
+            </div>
+            <div class="algo-card high">
+              <div class="algo-score">50–69</div>
+              <div class="algo-label">Score baixo</div>
+              <div>≥ 2 sinistros</div>
+              <div style="font-size:16px;font-weight:700;margin-top:6px">+30%</div>
+              <div>Aumentar preço</div>
+            </div>
+            <div class="algo-card crit">
+              <div class="algo-score">&lt; 50</div>
+              <div class="algo-label">Score crítico</div>
+              <div>≥ 3 sinistros</div>
+              <div style="font-size:16px;font-weight:700;margin-top:6px">+80%</div>
+              <div>Aumentar preço</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text2)">
+            <span><span class="trend-icon trend-green"></span> 512 pets para redução</span>
+            <span><span class="trend-icon trend-yellow"></span> 393 pets para manutenção</span>
+            <span><span class="trend-icon trend-red"></span> 342 pets para aumento</span>
+          </div>
+        </div>
+        
+        <div class="sim-card">
+          <div class="card-title">Simulador de Novo Pet</div>
+          <div class="sim-grid">
+            <div class="form-group">
+              <label class="form-label">Raça</label>
+              <select class="form-select" id="simRaca" onchange="calcSim()">
+                <option>Golden Retriever</option><option>Labrador</option><option>Poodle</option><option>Bulldog</option><option>Shih Tzu</option><option>Pug</option><option>SRD</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Idade</label>
+              <select class="form-select" id="simIdade" onchange="calcSim()">
+                <option>Filhote (0-1 ano)</option><option>Jovem (1-3 anos)</option><option>Adulto (3-7 anos)</option><option>Sênior (7+ anos)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cidade</label>
+              <select class="form-select" id="simCidade" onchange="calcSim()">
+                <option>São Paulo – SP</option><option>Rio de Janeiro – RJ</option><option>Belo Horizonte – MG</option><option>Curitiba – PR</option><option>Porto Alegre – RS</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Score estimado</label>
+              <input class="form-input" type="range" min="20" max="99" value="76" id="simScore" oninput="calcSim();document.getElementById('simScoreVal').textContent=this.value">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3)"><span>Score: <strong id="simScoreVal">76</strong></span><span>0–100</span></div>
+            </div>
+          </div>
+          <div class="sim-result">
+            <div>
+              <div class="sim-label">Preço sugerido</div>
+              <div class="sim-price" id="simPrice">R$ 89/mês</div>
+              <div class="sim-rec" id="simRec">Perfil de risco moderado — Labrador adulto em SP</div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Proposta gerada e enviada ao tutor!')">Gerar proposta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- === SECTION: ALERTAS === -->
+    <div id="sec-alertas" class="section">
+      <div class="topbar">
+        <div><div class="page-title">Alertas Automáticos</div><div class="page-sub">28 alertas ativos hoje</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Exportar</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="alerts-grid">
+          <div class="alert-card danger">
+            <div class="alert-header">🔴 Risco elevado</div>
+            <div class="alert-count">12</div>
+            <div class="alert-desc">Score abaixo de 50 — requer revisão urgente</div>
+            <button class="btn btn-outline btn-sm" onclick="alert('Abrindo lista de 12 pets críticos...')">Ver lista</button>
+          </div>
+          <div class="alert-card danger">
+            <div class="alert-header">🔴 Alta sinistralidade</div>
+            <div class="alert-count">8</div>
+            <div class="alert-desc">3 ou mais sinistros nos últimos 12 meses</div>
+            <button class="btn btn-outline btn-sm" onclick="alert('Abrindo análise de sinistros...')">Ver lista</button>
+          </div>
+          <div class="alert-card success">
+            <div class="alert-header">🟢 Redução de preço</div>
+            <div class="alert-count">512</div>
+            <div class="alert-desc">Score acima de 85 — oportunidade de fidelização</div>
+            <button class="btn btn-primary btn-sm" onclick="alert('Aplicando redução de 30% para 512 pets...')">Aplicar agora</button>
+          </div>
+          <div class="alert-card warning">
+            <div class="alert-header">🟠 Possível fraude</div>
+            <div class="alert-count">3</div>
+            <div class="alert-desc">Clínicas com ticket médio 3x acima da média</div>
+            <button class="btn btn-outline btn-sm" onclick="alert('Abrindo relatório de investigação...')">Investigar</button>
+          </div>
+          <div class="alert-card info">
+            <div class="alert-header">🔵 Vet inativo</div>
+            <div class="alert-count">5</div>
+            <div class="alert-desc">Sem atendimentos nos últimos 30 dias</div>
+            <button class="btn btn-outline btn-sm" onclick="alert('Iniciando contato com veterinários...')">Contatar</button>
+          </div>
+          <div class="alert-card warning">
+            <div class="alert-header">🟡 Renovação vencendo</div>
+            <div class="alert-count">47</div>
+            <div class="alert-desc">Apólices vencendo nos próximos 30 dias</div>
+            <button class="btn btn-outline btn-sm" onclick="alert('Enviando lembrete de renovação...')">Notificar</button>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-title">Histórico de alertas — abril 2026</div>
+          <div style="overflow-x:auto">
+            <table class="tbl">
+              <thead><tr><th>Data</th><th>Tipo</th><th>Pet/Entidade</th><th>Descrição</th><th>Status</th><th>Ação</th></tr></thead>
+              <tbody>
+                <tr><td>15/04</td><td><span class="badge badge-red">Urgente</span></td><td>Thor / Bulldog</td><td>Score caiu de 64 para 41 em 7 dias</td><td><span class="badge badge-yellow">Pendente</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+                <tr><td>14/04</td><td><span class="badge badge-yellow">Fraude</span></td><td>Clínica Vida Animal SP</td><td>Ticket médio R$ 2.847 (média: R$ 890)</td><td><span class="badge badge-yellow">Em análise</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+                <tr><td>13/04</td><td><span class="badge badge-green">Oport.</span></td><td>Luna / Golden Ret.</td><td>Score 94 — elegível para redução de 30%</td><td><span class="badge badge-green">Aplicado</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+                <tr><td>12/04</td><td><span class="badge badge-red">Urgente</span></td><td>Mel / Pug</td><td>3 sinistros em 60 dias — possível doença crônica</td><td><span class="badge badge-gray">Concluído</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+                <tr><td>11/04</td><td><span class="badge badge-blue">Inativo</span></td><td>Dr. Carlos (vet)</td><td>32 dias sem atendimentos realizados</td><td><span class="badge badge-yellow">Contato enviado</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- === SECTION: CLINICA === -->
+    <div id="sec-clinica" class="section">
+      <div class="topbar">
+        <div><div class="page-title">Gestão de Clínicas</div><div class="page-sub">Clínica Vida Animal — SP · Abril 2026</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Exportar</button>
+          <button class="btn btn-primary btn-sm">Nova consulta</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="row3">
+          <div class="kpi-card"><div class="kpi-label">Atendimentos (mês)</div><div class="kpi-value">87</div><div class="kpi-sub kpi-green">+14% vs anterior</div></div>
+          <div class="kpi-card"><div class="kpi-label">Faturamento (mês)</div><div class="kpi-value" style="font-size:17px">R$15,2k</div><div class="kpi-sub kpi-green">+9%</div></div>
+          <div class="kpi-card"><div class="kpi-label">Próx. agendamentos</div><div class="kpi-value">12</div><div class="kpi-sub">Esta semana</div></div>
+          <div class="kpi-card"><div class="kpi-label">Avaliação média</div><div class="kpi-value">4,8<span style="font-size:13px;color:var(--text3)"> ★</span></div><div class="kpi-sub kpi-green">Excelente</div></div>
+          <div class="kpi-card"><div class="kpi-label">Reembolsos pendentes</div><div class="kpi-value" style="color:var(--yellow)">6</div><div class="kpi-sub kpi-yellow">R$ 4.320</div></div>
+          <div class="kpi-card"><div class="kpi-label">Ticket médio</div><div class="kpi-value" style="font-size:17px">R$174</div><div class="kpi-sub kpi-green">+5%</div></div>
+        </div>
+        
+        <div class="row2">
+          <div class="table-card" style="margin-bottom:0">
+            <div class="table-header">
+              <div class="table-title">Pacientes da clínica</div>
+              <button class="btn btn-primary btn-sm" onclick="showSection('prontuario')">Ver prontuários</button>
+            </div>
+            <table class="tbl">
+              <thead><tr><th>Pet</th><th>Tutor</th><th>Última consulta</th><th>Score</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Luna</td><td>Marina S.</td><td>12/04/26</td><td><span class="badge badge-green">94</span></td><td><span class="badge badge-green">Saudável</span></td></tr>
+                <tr><td>Thor</td><td>João P.</td><td>10/04/26</td><td><span class="badge badge-red">41</span></td><td><span class="badge badge-red">Atenção</span></td></tr>
+                <tr><td>Mel</td><td>Ana C.</td><td>08/04/26</td><td><span class="badge badge-yellow">67</span></td><td><span class="badge badge-yellow">Monitorar</span></td></tr>
+                <tr><td>Bob</td><td>Pedro A.</td><td>05/04/26</td><td><span class="badge badge-green">82</span></td><td><span class="badge badge-green">Saudável</span></td></tr>
+                <tr><td>Coco</td><td>Fernanda L.</td><td>03/04/26</td><td><span class="badge badge-green">88</span></td><td><span class="badge badge-green">Saudável</span></td></tr>
+                <tr><td>Pipoca</td><td>Lucas M.</td><td>01/04/26</td><td><span class="badge badge-yellow">71</span></td><td><span class="badge badge-yellow">Monitorar</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="card" style="margin-bottom:0">
+            <div class="card-title">Agendamentos — Abril 2026</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <button class="btn btn-sm btn-outline">← Anterior</button>
+              <span style="font-size:12px;font-weight:600">Abril 2026</span>
+              <button class="btn btn-sm btn-outline">Próximo →</button>
+            </div>
+            <div class="cal-grid">
+              <div class="cal-header">Dom</div><div class="cal-header">Seg</div><div class="cal-header">Ter</div><div class="cal-header">Qua</div><div class="cal-header">Qui</div><div class="cal-header">Sex</div><div class="cal-header">Sáb</div>
+              <div class="cal-day" style="color:var(--text3)">30</div>
+              <div class="cal-day" style="color:var(--text3)">31</div>
+              <div class="cal-day">1</div>
+              <div class="cal-day has-event">2</div>
+              <div class="cal-day">3</div>
+              <div class="cal-day has-event">4</div>
+              <div class="cal-day">5</div>
+              <div class="cal-day has-event">6</div>
+              <div class="cal-day">7</div>
+              <div class="cal-day has-event">8</div>
+              <div class="cal-day">9</div>
+              <div class="cal-day has-event">10</div>
+              <div class="cal-day">11</div>
+              <div class="cal-day">12</div>
+              <div class="cal-day">13</div>
+              <div class="cal-day has-event">14</div>
+              <div class="cal-day today">15</div>
+              <div class="cal-day has-event">16</div>
+              <div class="cal-day">17</div>
+              <div class="cal-day">18</div>
+              <div class="cal-day has-event">19</div>
+              <div class="cal-day">20</div>
+              <div class="cal-day has-event">21</div>
+              <div class="cal-day">22</div>
+              <div class="cal-day">23</div>
+              <div class="cal-day">24</div>
+              <div class="cal-day has-event">25</div>
+              <div class="cal-day">26</div>
+              <div class="cal-day">27</div>
+              <div class="cal-day">28</div>
+              <div class="cal-day">29</div>
+              <div class="cal-day">30</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">Reembolsos e Faturamento</div>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Exportar</button>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>Data</th><th>Pet</th><th>Procedimento</th><th>Valor</th><th>Status</th><th>Ação</th></tr></thead>
+            <tbody>
+              <tr><td>12/04</td><td>Luna</td><td>Consulta + exame sangue</td><td>R$ 420</td><td><span class="badge badge-green">Pago</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+              <tr><td>10/04</td><td>Thor</td><td>Eletrocardiograma</td><td>R$ 890</td><td><span class="badge badge-yellow">Pendente</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+              <tr><td>08/04</td><td>Mel</td><td>Vacinação completa</td><td>R$ 250</td><td><span class="badge badge-green">Pago</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+              <tr><td>05/04</td><td>Bob</td><td>Consulta rotina</td><td>R$ 180</td><td><span class="badge badge-green">Pago</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+              <tr><td>03/04</td><td>Coco</td><td>Radiografia</td><td>R$ 520</td><td><span class="badge badge-yellow">Análise</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+              <tr><td>01/04</td><td>Pipoca</td><td>Ultrassom abdominal</td><td>R$ 680</td><td><span class="badge badge-yellow">Pendente</span></td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- === SECTION: PRONTUARIO === -->
+    <div id="sec-prontuario" class="section">
+      <div class="topbar">
+        <div><div class="page-title">Prontuário Digital</div><div class="page-sub">Luna · Golden Retriever · 4 anos · Tutor: Marina S.</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm">Enviar para seguradora</button>
+          <button class="btn btn-primary btn-sm">Novo registro</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="row2">
+          <div class="card">
+            <div class="card-title">Informações do Pet</div>
+            <table style="width:100%;font-size:12px;border-collapse:collapse">
+              <tr><td style="color:var(--text3);padding:5px 0;width:40%">Nome</td><td style="font-weight:500">Luna</td></tr>
+              <tr><td style="color:var(--text3);padding:5px 0">Raça</td><td>Golden Retriever</td></tr>
+              <tr><td style="color:var(--text3);padding:5px 0">Idade</td><td>4 anos</td></tr>
+              <tr><td style="color:var(--text3);padding:5px 0">Peso</td><td>28 kg</td></tr>
+              <tr><td style="color:var(--text3);padding:5px 0">Sexo</td><td>Fêmea (castrada)</td></tr>
+              <tr><td style="color:var(--text3);padding:5px 0">Score atual</td><td><strong style="color:var(--green)">94/100</strong></td></tr>
+              <tr><td style="color:var(--text3);padding:5px 0">Tutor</td><td>Marina Souza</td></tr>
+              <tr><td style="color:var(--text3);padding:5px 0">Plano</td><td><span class="badge badge-green">Premium</span></td></tr>
+              <tr><td style="color:var(--text3);padding:5px 0">Coleira IoT</td><td><span class="status-dot dot-green"></span>Conectada</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-title">Alertas e Condições</div>
+            <div style="font-size:12px;line-height:2">
+              <div>✅ Vacinação em dia (todas as doses)</div>
+              <div>✅ Sem alergias conhecidas</div>
+              <div>✅ Sem condições crônicas</div>
+              <div>✅ Última foto: há 3 dias</div>
+              <div>✅ 0 sinistros nos últimos 12 meses</div>
+              <div style="margin-top:12px;padding:10px;background:var(--pink-light);border-radius:8px;color:var(--pink);font-weight:500">
+                Score 94 — elegível para redução de 30% no plano
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="tab-nav">
+            <button class="tab-btn active" onclick="showTab(this,'tab-hist')">Histórico de consultas</button>
+            <button class="tab-btn" onclick="showTab(this,'tab-exam')">Exames</button>
+            <button class="tab-btn" onclick="showTab(this,'tab-vac')">Vacinas</button>
+            <button class="tab-btn" onclick="showTab(this,'tab-rel')">Relatórios seguradora</button>
+          </div>
+          <div id="tab-hist" class="tab-content active">
+            <table class="tbl"><thead><tr><th>Data</th><th>Tipo</th><th>Veterinário</th><th>Diagnóstico</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>12/04/26</td><td>Consulta</td><td>Dra. Ana Lima</td><td>Check-up anual — sem alterações</td><td>R$ 250</td></tr>
+              <tr><td>15/01/26</td><td>Telemedicina</td><td>Dr. Carlos Melo</td><td>Coceira leve — orientação nutricional</td><td>R$ 40</td></tr>
+              <tr><td>10/10/25</td><td>Consulta</td><td>Dra. Ana Lima</td><td>Check-up semestral — saudável</td><td>R$ 250</td></tr>
+            </tbody></table>
+          </div>
+          <div id="tab-exam" class="tab-content">
+            <table class="tbl"><thead><tr><th>Data</th><th>Exame</th><th>Resultado</th><th>Médico</th></tr></thead>
+            <tbody>
+              <tr><td>12/04/26</td><td>Hemograma completo</td><td>Normal</td><td>Dra. Ana Lima</td></tr>
+              <tr><td>12/04/26</td><td>Bioquímica</td><td>Normal</td><td>Dra. Ana Lima</td></tr>
+              <tr><td>10/10/25</td><td>Ecocardiograma</td><td>Normal</td><td>Dr. Pedro Costa</td></tr>
+            </tbody></table>
+          </div>
+          <div id="tab-vac" class="tab-content">
+            <table class="tbl"><thead><tr><th>Vacina</th><th>Data aplicação</th><th>Próxima dose</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Antirrábica</td><td>15/03/26</td><td>15/03/27</td><td><span class="badge badge-green">Em dia</span></td></tr>
+              <tr><td>V10 (polivalente)</td><td>20/01/26</td><td>20/01/27</td><td><span class="badge badge-green">Em dia</span></td></tr>
+              <tr><td>Gripe canina</td><td>10/07/25</td><td>10/07/26</td><td><span class="badge badge-yellow">Vence em breve</span></td></tr>
+            </tbody></table>
+          </div>
+          <div id="tab-rel" class="tab-content">
+            <table class="tbl"><thead><tr><th>Data</th><th>Relatório</th><th>Enviado por</th><th>Status</th><th>Impacto no score</th></tr></thead>
+            <tbody>
+              <tr><td>12/04/26</td><td>Relatório check-up abril</td><td>Clínica Vida Animal</td><td><span class="badge badge-green">Recebido</span></td><td style="color:var(--green)">+3 pts</td></tr>
+              <tr><td>10/10/25</td><td>Relatório semestral</td><td>Clínica Vida Animal</td><td><span class="badge badge-green">Recebido</span></td><td style="color:var(--green)">+2 pts</td></tr>
+              <tr><td>15/01/26</td><td>Relatório telemedicina</td><td>Dr. Carlos Melo</td><td><span class="badge badge-green">Recebido</span></td><td style="color:var(--text3)">0 pts</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- === SECTION: VET === -->
+    <div id="sec-vet" class="section">
+      <div class="topbar">
+        <div><div class="page-title">Gestão de Veterinários</div><div class="page-sub">Dr. Carlos Melo · Telemedicina · CRM: 12345-SP</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">📊 Exportar</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="gains-summary">
+          <div class="kpi-card"><div class="kpi-label">Chamados pendentes</div><div class="kpi-value" style="color:var(--yellow)">3</div><div class="kpi-sub kpi-yellow">2 chat · 1 vídeo</div></div>
+          <div class="kpi-card"><div class="kpi-label">Atendimentos (mês)</div><div class="kpi-value">47</div><div class="kpi-sub kpi-green">+8 vs anterior</div></div>
+          <div class="kpi-card"><div class="kpi-label">Ganhos (mês)</div><div class="kpi-value" style="font-size:17px">R$705</div><div class="kpi-sub kpi-green">Disponível para saque</div></div>
+          <div class="kpi-card"><div class="kpi-label">Avaliação média</div><div class="kpi-value">4,9<span style="font-size:13px;color:var(--text3)"> ★</span></div><div class="kpi-sub kpi-green">Top 5% VidaPet</div></div>
+        </div>
+        
+        <div class="row2">
+          <div class="card">
+            <div class="card-title">Histórico de atendimentos</div>
+            <table class="tbl" style="font-size:11px">
+              <thead><tr><th>Data</th><th>Tutor / Pet</th><th>Tipo</th><th>Duração</th><th>Valor</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>14/04</td><td>Marina / Luna</td><td><span class="badge badge-blue">Chat</span></td><td>18 min</td><td>R$ 15</td><td><span class="badge badge-green">Pago</span></td></tr>
+                <tr><td>12/04</td><td>João / Thor</td><td><span class="badge badge-pink" style="background:#FFF0F3;color:#E83F6F">Vídeo</span></td><td>35 min</td><td>R$ 40</td><td><span class="badge badge-green">Pago</span></td></tr>
+                <tr><td>10/04</td><td>Ana / Mel</td><td><span class="badge badge-blue">Chat</span></td><td>22 min</td><td>R$ 15</td><td><span class="badge badge-green">Pago</span></td></tr>
+                <tr><td>08/04</td><td>Pedro / Bob</td><td><span class="badge badge-blue">Chat</span></td><td>14 min</td><td>R$ 15</td><td><span class="badge badge-yellow">A pagar</span></td></tr>
+                <tr><td>05/04</td><td>Fernanda / Coco</td><td><span class="badge badge-pink" style="background:#FFF0F3;color:#E83F6F">Vídeo</span></td><td>42 min</td><td>R$ 40</td><td><span class="badge badge-green">Pago</span></td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:10px">
+              <div>
+                <div style="font-size:11px;color:var(--text3)">Saldo disponível</div>
+                <div style="font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--green)">R$ 705,00</div>
+              </div>
+              <button class="btn btn-primary" onclick="alert('Solicitação de saque de R$ 705,00 enviada! Prazo: 1 dia útil.')">Solicitar saque</button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-title">Agenda — semana atual</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:8px;align-items:center;padding:10px;background:var(--pink-light);border-radius:10px;border-left:3px solid var(--pink)">
+                <div style="font-size:20px">📹</div>
+                <div><div style="font-size:12px;font-weight:600">Hoje 15h00 · Vídeo</div><div style="font-size:11px;color:var(--text3)">Pedro / Bob (Labrador, 2 anos)</div></div>
+                <button class="btn btn-primary btn-sm" style="margin-left:auto;font-size:11px" onclick="showSection('telemedicina')">Entrar</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;padding:10px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+                <div style="font-size:20px">💬</div>
+                <div><div style="font-size:12px;font-weight:600">Amanhã 10h00 · Chat</div><div style="font-size:11px;color:var(--text3)">Lucia / Max (Poodle, 3 anos)</div></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;padding:10px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+                <div style="font-size:20px">💬</div>
+                <div><div style="font-size:12px;font-weight:600">Sexta 14h30 · Chat</div><div style="font-size:11px;color:var(--text3)">Roberto / Nina (Shih Tzu, 6 anos)</div></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;padding:10px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+                <div style="font-size:20px">📹</div>
+                <div><div style="font-size:12px;font-weight:600">Sábado 09h00 · Vídeo</div><div style="font-size:11px;color:var(--text3)">Ana / Mel (Pug, 5 anos)</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- === SECTION: TELEMEDICINA === -->
+    <div id="sec-telemedicina" class="section">
+      <div class="topbar">
+        <div><div class="page-title">Fila de Telemedicina</div><div class="page-sub">3 chamados aguardando · Dr. Carlos Melo</div></div>
+      </div>
+      <div class="content">
+        <div class="row2">
+          <div>
+            <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px">FILA DE ATENDIMENTO</div>
+            <div class="queue-item">
+              <div class="queue-avatar">🐕</div>
+              <div class="queue-info">
+                <div class="queue-name">Pedro / Bob (Labrador)</div>
+                <div class="queue-sub">💬 Chat · Motivo: Coceira constante</div>
+                <div class="queue-wait">Aguardando há 8 min</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="startChat()">Iniciar</button>
+            </div>
+            <div class="queue-item">
+              <div class="queue-avatar">🐩</div>
+              <div class="queue-info">
+                <div class="queue-name">Lucia / Max (Poodle)</div>
+                <div class="queue-sub">📹 Vídeo · Motivo: Vômito após alimentação</div>
+                <div class="queue-wait">Aguardando há 15 min</div>
+              </div>
+              <button class="btn btn-outline btn-sm">Aguardar</button>
+            </div>
+            <div class="queue-item">
+              <div class="queue-avatar">🐱</div>
+              <div class="queue-info">
+                <div class="queue-name">Sofia / Mimi (Siamês)</div>
+                <div class="queue-sub">💬 Chat · Motivo: Perda de apetite</div>
+                <div class="queue-wait">Aguardando há 3 min</div>
+              </div>
+              <button class="btn btn-outline btn-sm">Aguardar</button>
+            </div>
+          </div>
+          
+          <div class="card" id="chatArea" style="margin-bottom:0;display:none">
+            <div class="card-title">
+              <span>Chat: Pedro / Bob (Labrador, 2 anos)</span>
+              <button class="btn btn-sm" style="background:var(--red);color:#fff;border:none" onclick="endChat()">Encerrar</button>
+            </div>
+            <div class="chat-window" id="chatWindow">
+              <div class="msg msg-user">Olá doutor, meu cachorro Bob está se coçando muito desde ontem, principalmente na barriga e nas patas.</div>
+            </div>
+            <div class="chat-input-row">
+              <input class="chat-input" type="text" id="chatInput" placeholder="Digite sua orientação..." onkeydown="if(event.key==='Enter')sendMsg()">
+              <button class="btn btn-primary btn-sm" onclick="sendMsg()">Enviar</button>
+            </div>
+          </div>
+          
+          <div class="card" id="chatPlaceholder" style="margin-bottom:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--text3)">
+            <div style="font-size:32px">💬</div>
+            <div style="font-size:13px">Selecione um chamado para iniciar o atendimento</div>
+          </div>
+        </div>
+        
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">Remuneração por tipo de atendimento</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <div style="flex:1;min-width:160px;padding:16px;background:var(--bg);border-radius:12px;text-align:center">
+              <div style="font-size:24px">💬</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:6px">Chat resolvido</div>
+              <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;color:var(--green)">R$ 15</div>
+            </div>
+            <div style="flex:1;min-width:160px;padding:16px;background:var(--bg);border-radius:12px;text-align:center">
+              <div style="font-size:24px">📹</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:6px">Videochamada</div>
+              <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;color:var(--pink)">R$ 40</div>
+            </div>
+            <div style="flex:1;min-width:160px;padding:16px;background:var(--bg);border-radius:12px;text-align:center">
+              <div style="font-size:24px">📋</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:6px">Com laudo</div>
+              <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;color:var(--blue)">R$ 60</div>
+            </div>
+            <div style="flex:1;min-width:160px;padding:16px;background:var(--pink-light);border-radius:12px;text-align:center;border:1px solid var(--pink)">
+              <div style="font-size:24px">💰</div>
+              <div style="font-size:11px;color:var(--text2);margin-top:6px;font-weight:500">Ganhos este mês</div>
+              <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:700;color:var(--pink)">R$ 705</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<!-- Export notification -->
+<div id="exportNotif" style="position:fixed;bottom:20px;right:20px;background:var(--text);color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;transform:translateY(80px);transition:transform .3s;z-index:200">
+  Exportando dados... download iniciado!
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// Navigation
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-'+name).classList.add('active');
+  const map = {dashboard:0,pets:1,precos:2,alertas:3,clinica:4,prontuario:5,vet:6,telemedicina:7};
+  document.querySelectorAll('.nav-item')[map[name]]?.classList.add('active');
+  if(name==='dashboard') initCharts();
+  if(name==='pets') initPets();
+}
+
+// Charts
+let chartsInited = false;
+function initCharts() {
+  if(chartsInited) return;
+  chartsInited = true;
+  const pink = '#FF6B8B', green = '#10B981', blue = '#3B82F6', yellow = '#F59E0B', purple = '#8B5CF6';
+  
+  new Chart(document.getElementById('chartScores'), {
+    type: 'bar',
+    data: { labels: ['0-20','21-40','41-50','51-60','61-70','71-80','81-90','91-100'],
+      datasets: [{ label: 'Pets', data: [8,15,22,38,74,186,421,483], backgroundColor: ['#EF4444','#EF4444','#F59E0B','#F59E0B','#F59E0B','#10B981','#10B981','#10B981'], borderRadius: 4 }]
+    }, options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true,grid:{color:'#F3F4F6'}} } }
+  });
+  
+  new Chart(document.getElementById('chartRaca'), {
+    type: 'bar',
+    data: { labels: ['Bulldog','Pug','Rottweiler','Labrador','Poodle','Golden'],
+      datasets: [{ label: 'R$ sinistros', data: [68400,54200,41800,32100,18400,12200], backgroundColor: [pink,'#E83F6F','#F472B6',blue,green,yellow], borderRadius: 4 }]
+    }, options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true,grid:{color:'#F3F4F6'},ticks:{callback:v=>'R$'+Math.round(v/1000)+'k'}} } }
+  });
+  
+  new Chart(document.getElementById('chartEvolucao'), {
+    type: 'line',
+    data: { labels: ['Abr/25','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez','Jan/26','Fev','Mar','Abr'],
+      datasets: [
+        { label: 'Prêmio', data: [82,88,91,95,99,104,110,115,118,108,114,120,122], borderColor: green, backgroundColor: 'rgba(16,185,129,.08)', tension:.4, fill:true, borderWidth:2, pointRadius:3 },
+        { label: 'Sinistros', data: [22,28,25,32,30,28,35,38,40,26,28,31,29], borderColor: pink, borderDash:[5,5], tension:.4, borderWidth:2, pointRadius:3 }
+      ]
+    }, options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true,grid:{color:'#F3F4F6'},ticks:{callback:v=>'R$'+v+'k'}} } }
+  });
+  
+  new Chart(document.getElementById('chartRegiao'), {
+    type: 'bar', indexAxis:'y',
+    data: { labels: ['São Paulo','Rio de Janeiro','BH','Curitiba','Campinas','Porto Alegre'],
+      datasets: [{ label: 'R$ sinistros', data: [138000,72000,48000,31000,27000,22000], backgroundColor: pink, borderRadius: 4 }]
+    }, options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} }, scales:{ x:{beginAtZero:true,ticks:{callback:v=>'R$'+Math.round(v/1000)+'k'},grid:{color:'#F3F4F6'}} } }
+  });
+}
+
+// Pets table
+const racas = ['Golden Retriever','Labrador','Poodle','Bulldog','Shih Tzu','Pug','SRD','Rottweiler','Beagle','Dachshund'];
+const cidades = ['São Paulo','Rio de Janeiro','Belo Horizonte','Curitiba','Porto Alegre','Campinas','Fortaleza','Salvador','Recife','Manaus'];
+const tutores = ['Marina S.','João P.','Ana C.','Pedro A.','Fernanda L.','Lucas M.','Camila R.','Rafael T.','Juliana M.','Bruno K.','Priya S.','Débora N.','Felipe O.','Tatiana W.','Marcos B.'];
+const nomes = ['Luna','Thor','Mel','Bob','Coco','Pipoca','Buddy','Max','Nina','Bella','Charlie','Mia','Rocky','Lola','Theo','Lily','Rex','Zoe','Gus','Nala'];
+
+let petsData = [];
+function genPets() {
+  for(let i=0;i<120;i++){
+    const score = Math.floor(Math.random()*80)+20;
+    const sinistros = score>84?0:score>69?Math.floor(Math.random()*2):Math.floor(Math.random()*3)+1;
+    let var_pct, tend;
+    if(score>=85&&sinistros===0){var_pct=-30;tend='Reduzir';}
+    else if(score>=70&&sinistros<=1){var_pct=0;tend='Manter';}
+    else if(score>=50&&sinistros>=2){var_pct=30;tend='Aumentar';}
+    else{var_pct=80;tend='Aumentar';}
+    const base = 60+Math.floor(Math.random()*60);
+    petsData.push({
+      pet: nomes[i%nomes.length]+(i>nomes.length?String(Math.floor(i/nomes.length)):''),
+      tutor: tutores[i%tutores.length],
+      raca: racas[i%racas.length],
+      idade: (1+i%14)+'a',
+      cidade: cidades[i%cidades.length],
+      score, sinistros, preco_atual:base,
+      preco_sug: Math.round(base*(1+var_pct/100)),
+      variacao: var_pct, tend,
+      coleira: Math.random()>.15?'Conectada':'Desconectada'
+    });
+  }
+}
+genPets();
+
+let currentPage=1, filteredPets=[];
+function filterPets(){
+  const s=document.getElementById('searchPets').value.toLowerCase();
+  const r=document.getElementById('filterRaca').value;
+  const t=document.getElementById('filterTendencia').value;
+  const c=document.getElementById('filterColeira').value;
+  filteredPets = petsData.filter(p=>{
+    return (!s||(p.pet.toLowerCase().includes(s)||p.tutor.toLowerCase().includes(s)))
+      && (!r||p.raca===r) && (!t||p.tend===t) && (!c||p.coleira===c);
+  });
+  currentPage=1; renderPets();
+}
+function initPets(){ filteredPets=[...petsData]; renderPets(); }
+function renderPets(){
+  const perPage=15, total=filteredPets.length;
+  const pages=Math.ceil(total/perPage);
+  const start=(currentPage-1)*perPage, end=Math.min(start+perPage,total);
+  const slice=filteredPets.slice(start,end);
+  document.getElementById('pageInfo').textContent=`Mostrando ${start+1}–${end} de ${total} pets`;
+  const tbody=document.getElementById('petsTbody');
+  tbody.innerHTML=slice.map(p=>{
+    const tendBadge=p.tend==='Reduzir'?'badge-green':p.tend==='Manter'?'badge-yellow':'badge-red';
+    const colBadge=p.coleira==='Conectada'?'badge-green':'badge-red';
+    const varColor=p.variacao<0?'color:var(--green)':p.variacao>0?'color:var(--red)':'';
+    return `<tr>
+      <td><strong>${p.pet}</strong></td><td>${p.tutor}</td><td>${p.raca}</td><td>${p.idade}</td><td>${p.cidade}</td>
+      <td><span class="badge ${p.score>=85?'badge-green':p.score>=70?'badge-yellow':'badge-red'}">${p.score}</span></td>
+      <td style="text-align:center">${p.sinistros}</td>
+      <td>R$ ${p.preco_atual}/m</td>
+      <td>R$ ${p.preco_sug}/m</td>
+      <td style="${varColor};font-weight:600">${p.variacao>0?'+':''}${p.variacao}%</td>
+      <td><span class="badge ${tendBadge}">${p.tend}</span></td>
+      <td><span class="badge ${colBadge}">${p.coleira==='Conectada'?'🟢 Sim':'🔴 Não'}</span></td>
+    </tr>`;
+  }).join('');
+  const pb=document.getElementById('pageBtns');
+  pb.innerHTML='';
+  for(let i=1;i<=Math.min(pages,6);i++){
+    const btn=document.createElement('button');
+    btn.className='page-btn'+(i===currentPage?' active':'');
+    btn.textContent=i;btn.onclick=(()=>{const p=i;return()=>{currentPage=p;renderPets();}})();
+    pb.appendChild(btn);
+  }
+}
+
+// Tabs
+function showTab(btn, id){
+  btn.closest('.card').querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.closest('.card').querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// Simulator
+function calcSim(){
+  const raca=document.getElementById('simRaca').value;
+  const idade=document.getElementById('simIdade').value;
+  const score=parseInt(document.getElementById('simScore').value);
+  const mult={Bulldog:1.6,Pug:1.5,Rottweiler:1.4,Labrador:1.1,SRD:0.85,Poodle:0.95,Golden:1.0,'Shih Tzu':0.9,'Golden Retriever':1.0}[raca]||1;
+  const idmult={Filhote:0.8,Jovem:0.9,Adulto:1.0,Sênior:1.3}[idade.split(' ')[0]]||1;
+  let base=80*mult*idmult;
+  if(score>=85) base*=0.7; else if(score>=70) base*=1.0; else if(score>=50) base*=1.3; else base*=1.8;
+  document.getElementById('simPrice').textContent='R$ '+Math.round(base)+'/mês';
+  const risk=score>=85?'Baixo risco':'score>=70'?'Risco moderado':'Alto risco';
+  document.getElementById('simRec').textContent=`Score ${score} — ${raca} ${idade.toLowerCase()} — ${risk==='Baixo risco'?'Elegível para plano econômico':'Precificação padrão'}`;
+}
+
+// Apply prices
+function applyPrices(){
+  alert('Ajustes de preço aplicados!\n\n512 pets receberam -30% (score alto)\n393 pets mantiveram preço atual\n342 pets receberam +30% a +80% (risco elevado)\n\nNotificações enviadas para todos os tutores.');
+}
+
+// Chat simulation
+function startChat(){
+  document.getElementById('chatPlaceholder').style.display='none';
+  document.getElementById('chatArea').style.display='block';
+}
+const respostas = [
+  'Entendido. Pela descrição, pode ser alergia alimentar ou ambiental. Recomendo suspender qualquer alimento novo introduzido nos últimos 15 dias.',
+  'Vou prescrever um anti-histamínico oral. Você tem acesso a Cetirizina? A dose para o peso do Bob seria 5mg/dia.',
+  'Se piorar nas próximas 48h, agende uma consulta presencial para descartarmos dermatite atópica. Vou registrar isso no prontuário.',
+  'Pode usar um shampoo hipoalergênico de 3 em 3 dias por enquanto. Evite banhos muito quentes.',
+];
+let msgIdx=0;
+function sendMsg(){
+  const input=document.getElementById('chatInput');
+  if(!input.value.trim()) return;
+  const win=document.getElementById('chatWindow');
+  const vetMsg=document.createElement('div');
+  vetMsg.className='msg msg-vet';vetMsg.textContent=input.value;win.appendChild(vetMsg);
+  input.value='';win.scrollTop=win.scrollHeight;
+  setTimeout(()=>{
+    const userMsg=document.createElement('div');
+    userMsg.className='msg msg-user';
+    userMsg.textContent=respostas[msgIdx%respostas.length];
+    msgIdx++;win.appendChild(userMsg);win.scrollTop=win.scrollHeight;
+  },900);
+}
+function endChat(){
+  document.getElementById('chatArea').style.display='none';
+  document.getElementById('chatPlaceholder').style.display='flex';
+  alert('Atendimento encerrado!\nRelatório gerado e enviado ao prontuário de Bob.\nValor: R$ 15,00 creditado.');
+}
+
+// Export
+function exportCSV(){
+  const rows=[['Pet','Tutor','Raça','Cidade','Score','Sinistros','Preço Atual','Preço Sugerido','Variação','Tendência']];
+  petsData.slice(0,50).forEach(p=>rows.push([p.pet,p.tutor,p.raca,p.cidade,p.score,p.sinistros,'R$'+p.preco_atual,'R$'+p.preco_sug,p.variacao+'%',p.tend]));
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='VidaPet_Carteira.csv';a.click();
+  const n=document.getElementById('exportNotif');
+  n.style.transform='translateY(0)';
+  setTimeout(()=>n.style.transform='translateY(80px)',3000);
+}
+
+// Init
+showSection('dashboard');
+setTimeout(initCharts, 100);
+</script>
